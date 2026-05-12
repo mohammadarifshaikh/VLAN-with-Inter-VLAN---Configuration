@@ -1,0 +1,91 @@
+Sat May 9 21:20:07 2026   Switch0   Switch>EN
+Sat May 9 21:20:13 2026   Switch0   Switch#SHow VLAN
+Sat May 9 21:23:35 2026   Switch0   Switch#CONF Terminal 
+Sat May 9 21:24:23 2026   Switch0   Switch(config)#vlan 4
+Sat May 9 21:24:29 2026   Switch0   Switch(config-vlan)#name HR
+Sat May 9 21:24:32 2026   Switch0   Switch(config-vlan)#EXIT
+Sat May 9 21:24:37 2026   Switch0   Switch(config)#vlan 3
+Sat May 9 21:24:44 2026   Switch0   Switch(config-vlan)#name SALES
+Sat May 9 21:24:46 2026   Switch0   Switch(config-vlan)#EXIT
+Sat May 9 21:24:50 2026   Switch0   Switch(config)#vlan 2
+Sat May 9 21:24:55 2026   Switch0   Switch(config-vlan)#name IT
+Sat May 9 21:25:02 2026   Switch0   Switch(config-vlan)#EXIT
+Sat May 9 21:25:14 2026   Switch0   Switch(config)#do sh vlan
+Sat May 9 21:48:40 2026   Switch0   Switch>config t
+Sat May 9 21:48:42 2026   Switch0   Switch>en
+Sat May 9 21:48:47 2026   Switch0   Switch#configure terminal 
+Sat May 9 21:49:01 2026   Switch0   Switch(config)#int f0/1
+Sat May 9 21:49:19 2026   Switch0   Switch(config-if)#switchport mode access
+Sat May 9 21:49:32 2026   Switch0   Switch(config-if)#switchport access vlan 4
+Sat May 9 21:49:37 2026   Switch0   Switch(config-if)#exit 
+Sat May 9 21:49:42 2026   Switch0   Switch(config)#int f0/2
+Sat May 9 21:49:45 2026   Switch0   Switch(config-if)#switchport mode access
+Sat May 9 21:49:48 2026   Switch0   Switch(config-if)#switchport access vlan 4
+Sat May 9 21:49:50 2026   Switch0   Switch(config-if)#exit 
+Sat May 9 21:50:19 2026   Switch0   Switch(config)#int range f0/3-f0/4
+Sat May 9 21:50:29 2026   Switch0   Switch(config-if-range)#switchport mode access
+Sat May 9 21:50:36 2026   Switch0   Switch(config-if-range)#switchport access vlan 3
+Sat May 9 21:50:39 2026   Switch0   Switch(config-if-range)#exit 
+Sat May 9 21:50:49 2026   Switch0   Switch(config)#int range f0/5-f0/6
+Sat May 9 21:50:51 2026   Switch0   Switch(config-if-range)#switchport mode access
+Sat May 9 21:50:59 2026   Switch0   Switch(config-if-range)#switchport access vlan 2
+Sat May 9 21:51:01 2026   Switch0   Switch(config-if-range)#exit 
+Sat May 9 21:51:28 2026   Switch0   Switch(config)#do sh vlan
+Sat May 9 22:06:09 2026   Switch0(1)   Switch>en
+Sat May 9 22:06:11 2026   Switch0(1)   Switch#sh vlan
+Sat May 9 22:09:06 2026   Switch0   Switch>en
+Sat May 9 22:09:08 2026   Switch0   Switch#conf t
+Sat May 9 22:09:14 2026   Switch0   Switch(config)#int f0/7
+Sat May 9 22:10:02 2026   Switch0   Switch(config-if)#switchport mode trunk
+Sat May 9 22:10:05 2026   Switch0   Switch(config-if)#ex
+Sat May 9 22:10:16 2026   Switch0(1)   Switch#en
+Sat May 9 22:10:18 2026   Switch0(1)   Switch#conf t
+Sat May 9 22:10:36 2026   Switch0(1)   Switch(config)#int 
+Sat May 9 22:10:40 2026   Switch0(1)   Switch(config)#int f0/7
+Sat May 9 22:10:48 2026   Switch0(1)   Switch(config-if)#switchport mode trunk
+Sat May 9 22:10:49 2026   Switch0(1)   Switch(config-if)#ex
+Sat May 9 22:16:01 2026   Router1   Router>en
+Sat May 9 22:16:03 2026   Router1   Router#conf ty
+Sat May 9 22:16:06 2026   Router1   Router#conf t
+Sat May 9 22:16:27 2026   Router1   Router(config)#hostname inter_vlan
+Sat May 9 22:16:42 2026   Router1   inter_vlan(config)#int f0/0
+Sat May 9 22:16:56 2026   Router1   inter_vlan(config-if)#no shut
+Sat May 9 22:16:58 2026   Router1   inter_vlan(config-if)#ex
+Sat May 9 22:17:16 2026   Router1   inter_vlan(config)#int f0/0?
+Sat May 9 22:17:18 2026   Router1   inter_vlan(config)#int f0/0?
+Sat May 9 22:17:30 2026   Router1   inter_vlan(config)#int f0/0.?
+Sat May 9 22:17:45 2026   Router1   inter_vlan(config)#int f0/0.1
+Sat May 9 22:18:50 2026   Router1   inter_vlan(config-subif)#encapsulation dot1q 4
+Sat May 9 22:19:46 2026   Router1   inter_vlan(config-subif)#ip address 192.168.4.1 255.255.255.0
+Sat May 9 22:19:47 2026   Router1   inter_vlan(config-subif)#ex
+Sat May 9 22:19:57 2026   Router1   inter_vlan(config)#int f0/0.2
+Sat May 9 22:20:04 2026   Router1   inter_vlan(config-subif)#encapsulation dot1q 3
+Sat May 9 22:20:11 2026   Router1   inter_vlan(config-subif)#ip address 192.168.3.1 255.255.255.0
+Sat May 9 22:20:14 2026   Router1   inter_vlan(config-subif)#ex
+Sat May 9 22:20:17 2026   Router1   inter_vlan(config)#encapsulation dot1q 2
+Sat May 9 22:20:28 2026   Router1   inter_vlan(config)#encapsulation dot1q 2
+Sat May 9 22:21:11 2026   Router1   inter_vlan(config)#int f0/0.3
+Sat May 9 22:21:17 2026   Router1   inter_vlan(config-subif)#encapsulation dot1q 2
+Sat May 9 22:21:25 2026   Router1   inter_vlan(config-subif)#ip address 192.168.2.1 255.255.255.0
+Sat May 9 22:21:30 2026   Router1   inter_vlan(config-subif)#ex
+Sat May 9 22:21:49 2026   Router1   inter_vlan(config)#do wr
+Sat May 9 22:22:40 2026   Switch0   Switch>en
+Sat May 9 22:22:42 2026   Switch0   Switch#conf t
+Sat May 9 22:22:46 2026   Switch0   Switch(config)#int f0/8
+Sat May 9 22:22:54 2026   Switch0   Switch(config-if)#switchport mode trunk
+Sat May 9 22:23:08 2026   Switch0   Switch(config-if)#ex
+Sat May 9 22:25:17 2026   Router1   inter_vlan(config)#int f0/0.1
+Sat May 9 22:25:25 2026   Router1   inter_vlan(config-subif)#encapsulation dot1q 4
+Sat May 9 22:25:33 2026   Router1   inter_vlan(config-subif)#ip address 192.168.5.1 255.255.255.0
+Sat May 9 22:25:37 2026   Router1   inter_vlan(config-subif)#ex
+Sat May 9 22:26:03 2026   Router1   inter_vlan(config)#int f0/0.2
+Sat May 9 22:26:07 2026   Router1   inter_vlan(config-subif)#encapsulation dot1q 3
+Sat May 9 22:26:27 2026   Router1   inter_vlan(config-subif)#ip address 192.168.4.1 255.255.255.0
+Sat May 9 22:26:33 2026   Router1   inter_vlan(config-subif)#ex
+Sat May 9 22:26:36 2026   Router1   inter_vlan(config)#int f0/0.1
+Sat May 9 22:26:42 2026   Router1   inter_vlan(config-subif)#encapsulation dot1q 2
+Sat May 9 22:27:01 2026   Router1   inter_vlan(config-subif)#int f0/0.3
+Sat May 9 22:27:08 2026   Router1   inter_vlan(config-subif)#encapsulation dot1q 2
+Sat May 9 22:27:17 2026   Router1   inter_vlan(config-subif)#ip address 192.168.3.1 255.255.255.0
+Sat May 9 22:27:20 2026   Router1   inter_vlan(config-subif)#ex
+Sat May 9 22:27:31 2026   Router1   inter_vlan(config)#do wr
